@@ -172,6 +172,9 @@ File CSV dapat dibuka menggunakan Microsoft Excel atau aplikasi pengolah spreads
 **GitHub:**  
 https://github.com/adindarahmalia/TugasBesarAlpro_Kelompok7
 
+**Colab:**
+https://colab.research.google.com/drive/141Uipvq-1xfbMgNr042dJ01p_SNXISLT?usp=sharing
+
 ---
 
 <p align="center">
