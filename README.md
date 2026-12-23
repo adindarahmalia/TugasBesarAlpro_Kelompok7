@@ -8,6 +8,23 @@
 
 Repository ini merupakan proyek Tugas Besar mata kuliah **Algoritma dan Pemrograman** yang berfokus pada implementasi serta analisis perbandingan algoritma pengurutan (*sorting*) dan pencarian (*searching*) menggunakan bahasa pemrograman Java.
 
+## Akses Proyek
+
+Proyek ini dapat diakses melalui dua platform berikut:
+
+| Platform | Tautan | Keterangan |
+|---|---|---|
+| GitHub | [Repository Kelompok 7](https://github.com/adindarahmalia/TugasBesarAlpro_Kelompok7) | Source code dan dokumentasi proyek |
+| Google Colab | [Buka Notebook Google Colab](https://colab.research.google.com/drive/141Uipvq-1xfbMgNr042dJ01p_SNXISLT?usp=sharing) | Menjalankan dan menguji program secara online |
+
+**Panduan menjalankan melalui Google Colab:**
+
+1. Buka notebook Google Colab melalui tautan di atas.
+2. Hubungkan notebook ke runtime Google Colab.
+3. Jalankan setiap sel secara berurutan dari awal hingga akhir.
+4. Program akan mengunduh source code dari repository GitHub branch `master`, melakukan kompilasi, dan menjalankan eksperimen.
+5. Periksa hasil pengujian dan file CSV yang dihasilkan.
+
 ## Informasi Proyek
 
 | Keterangan | Detail |
