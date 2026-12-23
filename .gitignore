@@ -1,0 +1,16 @@
+@"
+
+# IntelliJ IDEA project files
+.idea/
+*.iml
+
+# Java compiled files
+*.class
+
+# Build directories
+target/
+build/
+
+# Operating system files
+Thumbs.db
+"@ | Add-Content .gitignore
