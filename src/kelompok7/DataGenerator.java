@@ -53,6 +53,12 @@ public class DataGenerator {
     // Membuat salinan array
     public static int[] copyData(int[] data) {
 
+        if (data == null) {
+            throw new IllegalArgumentException(
+                    "Data tidak boleh null."
+            );
+        }
+
         return Arrays.copyOf(data, data.length);
     }
 

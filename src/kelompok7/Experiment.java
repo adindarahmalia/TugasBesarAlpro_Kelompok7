@@ -1,31 +1,249 @@
 
 package kelompok7;
 
+import java.util.Arrays;
 import java.util.Locale;
 
 public class Experiment {
 
-    // Ukuran data sesuai panduan
+    // Ukuran data sesuai panduan tugas
     private static final int[] DATA_SIZES = {
             100, 1000, 5000, 10000
     };
 
-    // Jumlah pengulangan eksperimen
+    // Jumlah pengulangan setiap eksperimen
     private static final int REPETITIONS = 5;
 
-    // Nilai di luar rentang 0-400
-    // sehingga target dipastikan tidak ditemukan
+    // Target di luar rentang data 0-400
     private static final int NOT_FOUND_TARGET = 401;
 
-    // Menjalankan seluruh eksperimen searching
-    public static void runSearchingExperiment() {
+    // ==========================================
+    // EKSPERIMEN SORTING
+    // ==========================================
 
-        // Membuat satu data utama berisi 10.000 elemen
+    public static void runSortingExperiment() {
+
         int[] mainData = DataGenerator.generateMainData();
+        CsvExporter.initializeSortingFile();
 
         System.out.println();
         System.out.println("==============================================================");
-        System.out.println("              EKSPERIMEN SEARCHING");
+        System.out.println("                    EKSPERIMEN SORTING");
+        System.out.println("==============================================================");
+
+        System.out.printf(
+                "%-15s %-10s %-15s %-20s %-15s%n",
+                "Algoritma",
+                "Ukuran",
+                "Kondisi",
+                "Rata-rata (ns)",
+                "Perbandingan"
+        );
+
+        System.out.println("--------------------------------------------------------------------------");
+
+        for (int size : DATA_SIZES) {
+
+            // Mengambil data sesuai ukuran
+            int[] baseData = DataGenerator.getDataBySize(
+                    mainData,
+                    size
+            );
+
+            // Menyiapkan tiga kondisi data
+            int[][] datasets = {
+                    DataGenerator.copyData(baseData),
+                    DataGenerator.generateAscendingData(baseData),
+                    DataGenerator.generateDescendingData(baseData)
+            };
+
+            String[] conditions = {
+                    "Random",
+                    "Ascending",
+                    "Descending"
+            };
+
+            // Menguji setiap kondisi
+            for (int i = 0; i < datasets.length; i++) {
+
+                int[] originalData = datasets[i];
+
+                // Menyiapkan hasil pengurutan yang diharapkan
+                int[] expectedData = DataGenerator.copyData(originalData);
+                Arrays.sort(expectedData);
+
+                // Menguji Quick Sort
+                runQuickSortExperiment(
+                        originalData,
+                        expectedData,
+                        size,
+                        conditions[i]
+                );
+
+                // Menguji Shell Sort
+                runShellSortExperiment(
+                        originalData,
+                        expectedData,
+                        size,
+                        conditions[i]
+                );
+            }
+
+            System.out.println("--------------------------------------------------------------------------");
+        }
+
+        System.out.println("Eksperimen sorting selesai.");
+    }
+
+    // Mengukur performa Quick Sort
+    private static void runQuickSortExperiment(
+            int[] originalData,
+            int[] expectedData,
+            int size,
+            String condition) {
+
+        long totalTime = 0;
+        long totalComparisons = 0;
+
+        // Pemanasan algoritma sebelum pengukuran
+        int[] warmUpData = DataGenerator.copyData(originalData);
+        QuickSort.sort(warmUpData);
+
+        for (int i = 0; i < REPETITIONS; i++) {
+
+            // Membuat salinan sebelum pengukuran waktu
+            int[] copy = DataGenerator.copyData(originalData);
+
+            long startTime = System.nanoTime();
+
+            long comparisons = QuickSort.sort(copy);
+
+            long endTime = System.nanoTime();
+
+            totalTime += endTime - startTime;
+            totalComparisons += comparisons;
+
+            // Validasi dilakukan di luar pengukuran waktu
+            validateSortingResult(copy, expectedData);
+        }
+
+        double averageTime = totalTime / (double) REPETITIONS;
+        double averageComparisons =
+                totalComparisons / (double) REPETITIONS;
+
+        printSortingResult(
+                "Quick Sort",
+                size,
+                condition,
+                averageTime,
+                averageComparisons
+        );
+
+        CsvExporter.writeSortingResult(
+                "Quick Sort",
+                size,
+                condition,
+                averageTime,
+                averageComparisons
+        );
+    }
+
+    // Mengukur performa Shell Sort
+    private static void runShellSortExperiment(
+            int[] originalData,
+            int[] expectedData,
+            int size,
+            String condition) {
+
+        long totalTime = 0;
+        long totalComparisons = 0;
+
+        // Pemanasan algoritma sebelum pengukuran
+        int[] warmUpData = DataGenerator.copyData(originalData);
+        ShellSort.sort(warmUpData);
+
+        for (int i = 0; i < REPETITIONS; i++) {
+
+            // Membuat salinan sebelum pengukuran waktu
+            int[] copy = DataGenerator.copyData(originalData);
+
+            long startTime = System.nanoTime();
+
+            long comparisons = ShellSort.sort(copy);
+
+            long endTime = System.nanoTime();
+
+            totalTime += endTime - startTime;
+            totalComparisons += comparisons;
+
+            // Validasi dilakukan di luar pengukuran waktu
+            validateSortingResult(copy, expectedData);
+        }
+
+        double averageTime = totalTime / (double) REPETITIONS;
+        double averageComparisons =
+                totalComparisons / (double) REPETITIONS;
+
+        printSortingResult(
+                "Shell Sort",
+                size,
+                condition,
+                averageTime,
+                averageComparisons
+        );
+
+        CsvExporter.writeSortingResult(
+                "Shell Sort",
+                size,
+                condition,
+                averageTime,
+                averageComparisons
+        );
+    }
+
+    // Memastikan hasil sorting benar dan semua elemen tetap ada
+    private static void validateSortingResult(
+            int[] result,
+            int[] expectedData) {
+
+        if (!Arrays.equals(result, expectedData)) {
+            throw new IllegalStateException(
+                    "Hasil sorting tidak sesuai."
+            );
+        }
+    }
+
+    // Menampilkan hasil sorting
+    private static void printSortingResult(
+            String algorithm,
+            int size,
+            String condition,
+            double averageTime,
+            double averageComparisons) {
+
+        System.out.printf(
+                Locale.US,
+                "%-15s %-10d %-15s %-20.2f %-15.2f%n",
+                algorithm,
+                size,
+                condition,
+                averageTime,
+                averageComparisons
+        );
+    }
+
+    // ==========================================
+    // EKSPERIMEN SEARCHING
+    // ==========================================
+
+    public static void runSearchingExperiment() {
+
+        int[] mainData = DataGenerator.generateMainData();
+        CsvExporter.initializeSearchingFile();
+
+        System.out.println();
+        System.out.println("==============================================================");
+        System.out.println("                   EKSPERIMEN SEARCHING");
         System.out.println("==============================================================");
 
         System.out.printf(
@@ -39,20 +257,19 @@ public class Experiment {
 
         System.out.println("--------------------------------------------------------------------------");
 
-        // Menguji seluruh ukuran data
         for (int size : DATA_SIZES) {
 
-            // Mengambil data dari array utama
+            // Mengambil data sesuai ukuran
             int[] data = DataGenerator.getDataBySize(
                     mainData,
                     size
             );
 
-            // Mengubah data menjadi ascending
+            // Searching membutuhkan data ascending
             int[] sortedData =
                     DataGenerator.generateAscendingData(data);
 
-            // Menentukan target dari posisi yang diminta
+            // Menentukan target dari posisi yang ditentukan
             int[] targets = {
                     sortedData[0],
                     sortedData[size / 2],
@@ -67,7 +284,6 @@ public class Experiment {
                     "Tidak ditemukan"
             };
 
-            // Menguji seluruh kondisi target
             for (int i = 0; i < targets.length; i++) {
 
                 int target = targets[i];
@@ -80,7 +296,7 @@ public class Experiment {
                         positions[i]
                 );
 
-                // Menguji Binary Search
+                // Menguji Binary Search dengan target yang sama
                 runBinaryExperiment(
                         sortedData,
                         target,
@@ -95,7 +311,7 @@ public class Experiment {
         System.out.println("Eksperimen searching selesai.");
     }
 
-    // Menguji Fibonacci Search
+    // Mengukur performa Fibonacci Search
     private static void runFibonacciExperiment(
             int[] data,
             int target,
@@ -107,7 +323,9 @@ public class Experiment {
         long totalTime = 0;
         long totalComparisons = 0;
 
-        // Melakukan lima kali pengujian
+        // Pemanasan algoritma sebelum pengukuran
+        fibonacci.search(data, target);
+
         for (int i = 0; i < REPETITIONS; i++) {
 
             long startTime = System.nanoTime();
@@ -116,27 +334,28 @@ public class Experiment {
 
             long endTime = System.nanoTime();
 
-            // Menghitung waktu algoritma
             totalTime += endTime - startTime;
 
-            // Mengumpulkan jumlah perbandingan
-            totalComparisons +=
-                    fibonacci.getComparisonCount();
+            totalComparisons += fibonacci.getComparisonCount();
 
-            // Memeriksa kebenaran hasil di luar pengukuran waktu
+            // Validasi di luar pengukuran waktu
             validateResult(data, target, result);
         }
 
-        // Menghitung rata-rata waktu
-        double averageTime =
-                totalTime / (double) REPETITIONS;
+        double averageTime = totalTime / (double) REPETITIONS;
 
-        // Menghitung rata-rata perbandingan
         double averageComparisons =
                 totalComparisons / (double) REPETITIONS;
 
-        // Menampilkan hasil
-        printResult(
+        printSearchingResult(
+                "Fibonacci Search",
+                size,
+                position,
+                averageTime,
+                averageComparisons
+        );
+
+        CsvExporter.writeSearchingResult(
                 "Fibonacci Search",
                 size,
                 position,
@@ -145,7 +364,7 @@ public class Experiment {
         );
     }
 
-    // Menguji Binary Search
+    // Mengukur performa Binary Search
     private static void runBinaryExperiment(
             int[] data,
             int target,
@@ -157,7 +376,9 @@ public class Experiment {
         long totalTime = 0;
         long totalComparisons = 0;
 
-        // Melakukan lima kali pengujian
+        // Pemanasan algoritma sebelum pengukuran
+        binary.search(data, target);
+
         for (int i = 0; i < REPETITIONS; i++) {
 
             long startTime = System.nanoTime();
@@ -166,27 +387,28 @@ public class Experiment {
 
             long endTime = System.nanoTime();
 
-            // Menghitung waktu algoritma
             totalTime += endTime - startTime;
 
-            // Mengumpulkan jumlah perbandingan
-            totalComparisons +=
-                    binary.getComparisonCount();
+            totalComparisons += binary.getComparisonCount();
 
-            // Memeriksa kebenaran hasil di luar pengukuran waktu
+            // Validasi di luar pengukuran waktu
             validateResult(data, target, result);
         }
 
-        // Menghitung rata-rata waktu
-        double averageTime =
-                totalTime / (double) REPETITIONS;
+        double averageTime = totalTime / (double) REPETITIONS;
 
-        // Menghitung rata-rata perbandingan
         double averageComparisons =
                 totalComparisons / (double) REPETITIONS;
 
-        // Menampilkan hasil
-        printResult(
+        printSearchingResult(
+                "Binary Search",
+                size,
+                position,
+                averageTime,
+                averageComparisons
+        );
+
+        CsvExporter.writeSearchingResult(
                 "Binary Search",
                 size,
                 position,
@@ -195,7 +417,7 @@ public class Experiment {
         );
     }
 
-    // Memvalidasi hasil pencarian
+    // Memastikan hasil searching benar
     private static void validateResult(
             int[] data,
             int target,
@@ -203,11 +425,10 @@ public class Experiment {
 
         if (result == -1) {
 
-            // Jika hasil -1, pastikan target memang tidak ada
+            // Pastikan target memang tidak ada
             for (int value : data) {
 
                 if (value == target) {
-
                     throw new IllegalStateException(
                             "Target sebenarnya ada, tetapi tidak ditemukan."
                     );
@@ -216,17 +437,15 @@ public class Experiment {
 
         } else {
 
-            // Memastikan indeks hasil masih dalam batas array
+            // Memastikan indeks berada dalam batas array
             if (result < 0 || result >= data.length) {
-
                 throw new IllegalStateException(
                         "Indeks hasil pencarian tidak valid."
                 );
             }
 
-            // Memastikan nilai pada indeks sama dengan target
+            // Memastikan nilai yang ditemukan sesuai target
             if (data[result] != target) {
-
                 throw new IllegalStateException(
                         "Nilai hasil pencarian tidak sesuai target."
                 );
@@ -234,8 +453,8 @@ public class Experiment {
         }
     }
 
-    // Menampilkan hasil eksperimen
-    private static void printResult(
+    // Menampilkan hasil searching
+    private static void printSearchingResult(
             String algorithm,
             int size,
             String position,
