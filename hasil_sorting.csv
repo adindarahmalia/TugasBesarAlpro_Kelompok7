@@ -1,0 +1,25 @@
+Algoritma;Ukuran;Kondisi;Rata-rata Waktu (ns);Rata-rata Perbandingan
+Quick Sort;100;Random;28640.00;1005.00
+Shell Sort;100;Random;25400.00;857.00
+Quick Sort;100;Ascending;2740.00;823.00
+Shell Sort;100;Ascending;13320.00;503.00
+Quick Sort;100;Descending;3920.00;818.00
+Shell Sort;100;Descending;18380.00;663.00
+Quick Sort;1000;Random;57440.00;16573.00
+Shell Sort;1000;Random;354480.00;14028.00
+Quick Sort;1000;Ascending;42700.00;11417.00
+Shell Sort;1000;Ascending;32400.00;8006.00
+Quick Sort;1000;Descending;17080.00;11363.00
+Shell Sort;1000;Descending;53100.00;11222.00
+Quick Sort;5000;Random;213380.00;89131.00
+Shell Sort;5000;Random;275840.00;104320.00
+Quick Sort;5000;Ascending;43360.00;59307.00
+Shell Sort;5000;Ascending;37180.00;55005.00
+Quick Sort;5000;Descending;43640.00;59436.00
+Shell Sort;5000;Descending;76260.00;72991.00
+Quick Sort;10000;Random;336600.00;174560.00
+Shell Sort;10000;Random;648300.00;233903.00
+Quick Sort;10000;Ascending;80640.00;119451.00
+Shell Sort;10000;Ascending;95660.00;120005.00
+Quick Sort;10000;Descending;105000.00;119484.00
+Shell Sort;10000;Descending;148520.00;156785.00

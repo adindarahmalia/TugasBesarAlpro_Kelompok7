@@ -1,0 +1,33 @@
+Algoritma;Ukuran;Posisi Target;Rata-rata Waktu (ns);Rata-rata Perbandingan
+Fibonacci Search;100;Awal;540.00;5.00
+Binary Search;100;Awal;380.00;6.00
+Fibonacci Search;100;Tengah;660.00;8.00
+Binary Search;100;Tengah;700.00;6.00
+Fibonacci Search;100;Akhir;360.00;3.00
+Binary Search;100;Akhir;360.00;7.00
+Fibonacci Search;100;Tidak ditemukan;6680.00;10.00
+Binary Search;100;Tidak ditemukan;480.00;7.00
+Fibonacci Search;1000;Awal;540.00;6.00
+Binary Search;1000;Awal;360.00;8.00
+Fibonacci Search;1000;Tengah;760.00;7.00
+Binary Search;1000;Tengah;140.00;1.00
+Fibonacci Search;1000;Akhir;380.00;3.00
+Binary Search;1000;Akhir;480.00;9.00
+Fibonacci Search;1000;Tidak ditemukan;960.00;15.00
+Binary Search;1000;Tidak ditemukan;480.00;10.00
+Fibonacci Search;5000;Awal;880.00;8.00
+Binary Search;5000;Awal;420.00;10.00
+Fibonacci Search;5000;Tengah;760.00;10.00
+Binary Search;5000;Tengah;140.00;1.00
+Fibonacci Search;5000;Akhir;400.00;3.00
+Binary Search;5000;Akhir;440.00;9.00
+Fibonacci Search;5000;Tidak ditemukan;1180.00;18.00
+Binary Search;5000;Tidak ditemukan;580.00;13.00
+Fibonacci Search;10000;Awal;600.00;7.00
+Binary Search;10000;Awal;460.00;9.00
+Fibonacci Search;10000;Tengah;980.00;9.00
+Binary Search;10000;Tengah;140.00;1.00
+Fibonacci Search;10000;Akhir;1220.00;6.00
+Binary Search;10000;Akhir;420.00;9.00
+Fibonacci Search;10000;Tidak ditemukan;1080.00;19.00
+Binary Search;10000;Tidak ditemukan;580.00;14.00
